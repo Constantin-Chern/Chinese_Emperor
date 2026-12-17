@@ -88,3 +88,8 @@ python tests/random_play.py      # 随机试玩两局，检查是否有脚本错
 ## 许可证
 
 本项目以 [MIT 许可证](LICENSE) 发布：可自由使用、修改、分发，须保留版权与许可声明。
+
+## 贡献者
+
+- [Constantin-Chern](https://github.com/Constantin-Chern)：项目发起人，游戏设计与玩法构思
+- Claude（Anthropic）：协助编写代码
