@@ -2,6 +2,7 @@
   "name": "emperor-simulator",
   "version": "11.9.0",
   "private": true,
+  "license": "MIT",
   "description": "皇帝模拟器：单文件中文历史策略网页游戏",
   "scripts": {
     "check": "node scripts/check_syntax.js",

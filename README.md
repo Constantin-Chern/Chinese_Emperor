@@ -55,6 +55,7 @@ tests/
   random_play.py    随机试玩回归测试（含三维场景）
   startup_offline.py  CDN 被墙或离线时能否立即开局
 package.json        测试所需的 three.js 与 acorn
+LICENSE             MIT 许可证
 requirements.txt    测试所需的 Playwright
 ```
 
@@ -83,3 +84,7 @@ python tests/random_play.py      # 随机试玩两局，检查是否有脚本错
 - 纯原生 JavaScript，无框架、无构建步骤。代码需要支持 ES2020 的浏览器（使用了 `?.` 与 `??`）。
 - 三维场景使用 three.js r128（全局脚本版本与 OrbitControls），所有建筑均由程序化几何体生成，无外部模型或贴图。
 - 字体来自 Google Fonts，非阻塞加载；无法访问时自动使用系统中文字体。
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE) 发布：可自由使用、修改、分发，须保留版权与许可声明。
