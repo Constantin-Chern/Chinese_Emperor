@@ -1,0 +1,13 @@
+.mapbox svg{width:100%;height:auto;display:block;border-radius:8px}
+.city{cursor:pointer}.city text{font-size:17px;paint-order:stroke;stroke:#f3e6c6;stroke-width:4px;fill:#2a1a12;font-weight:700}
+.city:hover circle.dot,.city:focus circle.dot{stroke:#e8bd4f;stroke-width:4}
+.mark{font-size:13px!important;stroke-width:3px!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bld{cursor:pointer}.bld:hover .base,.bld:focus .base{filter:brightness(1.2)}.bld.on .base{stroke:#e8bd4f;stroke-width:4}
+.bld text{font-size:15px;fill:#fff4dc;font-weight:700;pointer-events:none}
+.bld.ghost{opacity:.45}.bld.ghost text{fill:var(--ink)}
+.emp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.emp .av{width:96px;height:96px}
+.dept{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.dept .dn{font-size:24px;line-height:1.1;color:var(--seal)}

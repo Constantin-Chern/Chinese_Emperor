@@ -1,0 +1,25 @@
+const PLACES={
+ neige:{n:'内阁',g:'court',post:'shoufu',d:'票拟诏旨、总揽机务。在此颁布通行全国的政令。'},
+ libu:{n:'吏部',g:'court',post:'li',d:'掌天下文官铨选与考课。'},
+ hubu:{n:'户部',g:'court',post:'hu',d:'掌户口田赋、钱粮出纳，定天下税率。'},
+ libu2:{n:'礼部',g:'court',post:'li2',d:'掌科举取士、祭祀与邦交。'},
+ bingbu:{n:'兵部',g:'court',post:'bing',post2:'jiang',d:'掌兵马操练与和战大计。宣战后于舆图择城进兵。'},
+ xingbu:{n:'刑部',g:'court',post:'xing',d:'掌天下刑名，惩治贪墨。'},
+ gongbu:{n:'工部',g:'court',post:'gong',d:'掌营造与河渠。宫室在此下旨营建；城池兴修请于舆图择城。'},
+ jinyi:{n:'锦衣卫',g:'court',post:'jy',d:'天子亲军，侦缉刺探，监察百官。'},
+ taihe:{n:'太和殿',g:'palace',d:'金銮宝殿，大朝会与传位大典之所。'},
+ yangxin:{n:'养心殿',g:'palace',d:'皇帝起居、批阅奏章之处。'},
+ yushu:{n:'御书房',g:'palace',d:'读书习字、教导皇嗣之所。'},
+ houg:{n:'后宫',g:'palace',d:'东西六宫，妃嫔所居。'},
+ yuhua:{n:'御花园',g:'palace',d:'奇石古木，四时花开，可舒心养性。'},
+ taiyi:{n:'太医院',g:'palace',d:'御医为圣躬请脉调理。'},
+ taimiao:{n:'太庙',g:'palace',d:'供奉列祖列宗，册立储君需告祭于此。'},
+ yanwu:{n:'演武场',g:'palace',d:'骑射校阅，检阅禁军。'},
+ neiwu:{n:'内务府',g:'palace',d:'掌宫廷事务、采选秀女与宫中用度。'},
+ tiantan:{n:'天坛',g:'palace',b:1,d:'圜丘祭天之所。'},
+ yuanming:{n:'圆明园',g:'palace',b:1,d:'万园之园，可移驾园居、颐养圣体。'},
+ wenyuan:{n:'文渊阁',g:'palace',b:1,d:'皇家藏书楼，典籍汗牛充栋。'},
+ guanxing:{n:'观星台',g:'palace',b:1,d:'钦天监观测天象之所。'},
+ chuxiu:{n:'储秀宫',g:'palace',b:1,d:'新扩之宫苑，可容更多妃嫔。'}};
+const PL={yuhua:[240,55,160,70,'g'],chuxiu:[150,150,95,55],houg:[262,150,116,60],wenyuan:[395,150,95,55],yangxin:[160,258,110,60],yushu:[370,258,110,60],neiwu:[160,372,88,55],taihe:[262,350,116,80],taiyi:[392,372,88,55],yanwu:[18,300,112,80,'f'],taimiao:[512,330,110,65],tiantan:[512,445,110,70],guanxing:[512,170,100,65],yuanming:[14,70,116,150,'g']};
+

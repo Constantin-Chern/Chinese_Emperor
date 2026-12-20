@@ -1,0 +1,13 @@
+/* VOICE: 庄重的宫廷经营，信息密而不乱
+   IDEA: 御案上的舆图、宫城图与百官名册，皇帝提朱笔四处下旨
+   PICTURE: 天下舆图（城池可点）与紫禁宫城平面图（殿宇可点），人物皆有画像
+   COLOUR/TYPE: 宫墙朱红为底、宣纸为面、金色点缀；马善政毛笔字标题，思源宋体正文
+   LAYOUT: 顶部国势与行动点，下为分页视图 + 右侧办事面板；窄屏上下堆叠 */
+:root{color-scheme:light dark;--bg:light-dark(#8c1d17,#230908);--bg2:light-dark(#6f140f,#160504);--paper:light-dark(#f8f1e2,#211a17);--card:light-dark(#fffaf0,#2a211d);--ink:light-dark(#2a1a12,#f0e6d2);--mute:light-dark(#6d5947,#b6a68e);--line:light-dark(#dccbaa,#4b3a30);--gold:#e8bd4f;--seal:#b8241b;--up:light-dark(#2d7a38,#86d68d);--dn:light-dark(#b3241c,#ff8f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#f8ecd2;font:16px/1.55 "Noto Serif SC","Songti SC",serif;overflow-x:clip;min-height:100vh}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.brush{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

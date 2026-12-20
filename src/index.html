@@ -1,0 +1,110 @@
+<!--# 源码模板：运行 npm run build 生成根目录的 index.html。直接用浏览器打开本文件是玩不了的。 -->
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>皇帝模拟器</title>
+<meta name="claude:search" content="一款中文古代皇帝经营模拟游戏：每月八次行动，自由前往内阁六部、锦衣卫与紫禁城各殿宇下旨办事；天下舆图上可点开各城查看概况并赈济、征兵、兴修、攻城；后宫妃嫔与满朝大臣以头像卡片展示，可纳妃、临幸、晋封、任免官员。界面仿维多利亚3风格；各城可建造并升级农庄、丝坊、瓷窑、盐场、钱庄等十九种产业，按等级纳税，营造进度在三维巡视中实时呈现。紫禁城与各城皆为可旋转缩放的三维场景，人物为写实工笔画像。支持兴建宫苑、十一国外邦宣战、灭国后处置宗室、皇子谋反与地方割据、北京及长安洛阳南京、苏杭、广州的名胜巡视，以及传位继续游戏。朱红宫墙与宣纸风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+<!--# 基础：配色变量、字体、通用排版 -->
+<!-- @include css/base.css -->
+</style></head><body>
+
+<style>
+<!--# 顶栏、资源条、标签页与通用卡片 -->
+<!-- @include css/header.css -->
+</style>
+<header><div class="hd"><h1 class="brush">九五至尊</h1><div class="era" id="era">择吉日登基</div><button class="hbtn" id="restart" hidden>重新开局</button></div></header>
+<div class="topbar" id="topbar" hidden><div class="tb"><div class="res" id="res"></div><div class="apbox"><span style="font-size:14px;color:#f1d7ad">本月行动</span><span class="pips" id="ap"></span><button class="endm" data-k="endm">结束本月</button></div></div></div>
+
+
+<style>
+<!--# 天下舆图与宫城图 -->
+<!-- @include css/map.css -->
+</style>
+<div class="shell"><nav class="rail" id="tabs" hidden></nav><main class="layout" id="game" hidden><section id="mainv"></section><aside class="sidev" id="sidev"></aside></main></div>
+
+<style>
+<!--# 行动条目、弹窗与提示 -->
+<!-- @include css/actions.css -->
+</style>
+<div class="modal" id="modal" hidden></div>
+<div id="toast" role="status"></div>
+
+<style>
+<!--# 登基（开局）界面 -->
+<!-- @include css/start.css -->
+</style>
+<!--# 登基表单与玩法说明 -->
+<!-- @include html/start.html -->
+
+<style id="v3ui">
+<!--# 仿《维多利亚3》深色主题（覆盖前面的样式） -->
+<!-- @include css/v3-theme.css -->
+</style>
+<div id="tip"></div>
+<script>
+<!--# 以下所有 JS 文件拼进同一个 { } 块，共享作用域；顺序即原代码顺序，请勿随意调换 -->
+{
+<!--# 工具函数、取名、官职、大学、品级、营建项目 -->
+<!-- @include js/core.js -->
+<!--# 外邦、城池、相邻关系与舆图缩放拖动 -->
+<!-- @include js/world.js -->
+<!--# 宫苑与衙门地点 -->
+<!-- @include js/places.js -->
+<!--# 存档、全局状态 s 与常用查询、殿宇等级、战斗、开局 fresh() -->
+<!-- @include js/state.js -->
+<!--# 各地点的行动（ACTS） -->
+<!-- @include js/actions.js -->
+<!--# 城池行动与敌城行动 -->
+<!-- @include js/city-actions.js -->
+<!--# 后宫、群臣、皇嗣的单项操作 -->
+<!-- @include js/court.js -->
+<!--# 法典、龙体上限、外国投资 -->
+<!-- @include js/laws.js -->
+<!--# 特色摩天大楼 -->
+<!-- @include js/skyscrapers.js -->
+<!--# 青年失业与迁都 -->
+<!-- @include js/youth.js -->
+<!--# 随机事件（EV）与叛乱 -->
+<!-- @include js/events.js -->
+<!--# 月末结算、外敌入寇、传位与终局 -->
+<!-- @include js/month.js -->
+<!--# 平面绘图工具（SVG 屋顶、殿宇、树木、船只等） -->
+<!-- @include js/svg-art.js -->
+<!--# 紫禁城平面图 -->
+<!-- @include js/palace-art.js -->
+<!--# 名城巡视（平面图景与名胜） -->
+<!-- @include js/tour.js -->
+<!--# 产业（BT）、科技树（TECH）、机构（INST） -->
+<!-- @include js/industry.js -->
+<!--# 资源、用工、税收、预算项、营造产能、商品市场、城市排名 -->
+<!-- @include js/economy.js -->
+<!--# 自主研发与大学基础学科 -->
+<!-- @include js/research.js -->
+<!--# 特许公司、金融、基金 -->
+<!-- @include js/corp.js -->
+<!--# 分行业税率、人口、GDP、财政预算、营造队列 -->
+<!-- @include js/city-econ.js -->
+<!--# 产业、科技、经济等界面面板 -->
+<!-- @include js/panels.js -->
+<!--# 三维引擎：three.js 异步加载、材质、基础几何 -->
+<!-- @include js/three-engine.js -->
+<!--# 紫禁城三维 -->
+<!-- @include js/three-palace.js -->
+<!--# 名城三维 -->
+<!-- @include js/three-cities.js -->
+<!--# 外邦都城三维 -->
+<!-- @include js/three-foreign.js -->
+<!--# 三维产业建模、街坊布局、通用城池 -->
+<!-- @include js/three-industry.js -->
+<!--# 人物画像（写实工笔风） -->
+<!-- @include js/portraits.js -->
+<!--# 界面渲染 render() -->
+<!-- @include js/render.js -->
+<!--# 点击与输入处理、存档迁移、开局入口 -->
+<!-- @include js/input.js -->
+}
+</script>
+</body></html>

@@ -1,12 +1,14 @@
 {
   "name": "emperor-simulator",
-  "version": "11.9.0",
+  "version": "11.10.0",
   "private": true,
   "license": "MIT",
   "description": "皇帝模拟器：单文件中文历史策略网页游戏",
   "scripts": {
-    "check": "node scripts/check_syntax.js",
-    "test": "node scripts/check_syntax.js && python tests/startup_offline.py && python tests/random_play.py"
+    "build": "node scripts/build.js",
+    "watch": "node scripts/build.js --watch",
+    "check": "node scripts/build.js --check && node scripts/check_syntax.js",
+    "test": "node scripts/build.js --check && node scripts/check_syntax.js && python tests/startup_offline.py && python tests/random_play.py"
   },
   "devDependencies": {
     "acorn": "^8.11.0",

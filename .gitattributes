@@ -1,0 +1,2 @@
+# 源码与构建产物一律使用 LF 换行，避免 Windows 上构建结果与仓库不一致
+* text=auto eol=lf

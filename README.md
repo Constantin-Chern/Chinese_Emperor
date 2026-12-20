@@ -46,18 +46,39 @@
 
 ## 项目结构
 
+玩家拿到的始终是一个 `index.html`；源码则按功能拆在 `src/` 下，由构建脚本拼回单文件。
+
 ```
-index.html          游戏本体（HTML + CSS + JavaScript 单文件）
+index.html          游戏本体（构建产物，请勿直接修改）
+src/
+  index.html        页面模板：HTML 骨架 + 各源码文件的引入顺序（每行附有说明）
+  css/              样式：基础、顶栏、舆图、行动与弹窗、登基界面、仿维多利亚3主题
+  html/start.html   登基界面
+  js/               游戏逻辑，共 29 个文件，例如：
+    core.js           工具函数、取名、官职
+    state.js          存档、全局状态 s、开局
+    actions.js        各地点的行动
+    events.js         随机事件与叛乱
+    month.js          月末结算、传位与终局
+    industry.js       产业、科技树
+    economy.js        税收、市场、城市排名
+    corp.js           特许公司与金融
+    three-*.js        三维场景（引擎、宫城、名城、外邦、产业建模）
+    render.js         界面渲染
+    input.js          点击处理与开局入口
 CHANGELOG.md        版本更新记录
 scripts/
+  build.js          把 src/ 拼成 index.html（--check 检查是否最新，--watch 自动重建）
   check_syntax.js   语法检查（ES2020）
 tests/
   random_play.py    随机试玩回归测试（含三维场景）
   startup_offline.py  CDN 被墙或离线时能否立即开局
-package.json        测试所需的 three.js 与 acorn
+package.json        构建与测试命令，测试所需的 three.js 与 acorn
 LICENSE             MIT 许可证
 requirements.txt    测试所需的 Playwright
 ```
+
+所有 JS 文件会被拼进同一个 `<script>` 的同一个 `{ }` 块里，彼此直接共享变量和函数，不需要 import/export。文件顺序就是原来单文件中的代码顺序，调换顺序可能导致某些常量在定义之前被使用。
 
 ## 部署到 GitHub Pages
 
@@ -67,21 +88,27 @@ requirements.txt    测试所需的 Playwright
 
 ## 开发与测试
 
+修改流程：改 `src/` 下的文件 → `npm run build` → 用浏览器打开根目录的 `index.html` 试玩 → 提交时把 `src/` 和 `index.html` 一起提交。开发时可以开着 `npm run watch`，每次保存都会自动重新构建。构建只用 Node 自带模块，不需要 `npm install`。
+
 ```bash
+npm run build                    # 由 src/ 生成 index.html
+npm run watch                    # 监视 src/，改动后自动重建
+
 npm install                      # 安装 three@0.128.0 与 acorn（测试时代替 CDN）
 pip install -r requirements.txt
 python -m playwright install chromium
 
-node scripts/check_syntax.js     # 语法检查
+npm run check                    # index.html 是否已重新构建 + 语法检查
 python tests/startup_offline.py  # 模拟 CDN 不通：开局是否不受阻塞
 python tests/random_play.py      # 随机试玩两局，检查是否有脚本错误
+npm test                         # 以上全部
 ```
 
 `random_play.py` 会随机点击各个界面、拨动预算滑块、颁布法令、结束回合，直到亡国或达到上限，并报告运行中的任何 JavaScript 错误。
 
 ## 技术说明
 
-- 纯原生 JavaScript，无框架、无构建步骤。代码需要支持 ES2020 的浏览器（使用了 `?.` 与 `??`）。
+- 纯原生 JavaScript，无框架；唯一的构建步骤是把 `src/` 拼接成单文件，不做转译或压缩。代码需要支持 ES2020 的浏览器（使用了 `?.` 与 `??`）。
 - 三维场景使用 three.js r128（全局脚本版本与 OrbitControls），所有建筑均由程序化几何体生成，无外部模型或贴图。
 - 字体来自 Google Fonts，非阻塞加载；无法访问时自动使用系统中文字体。
 

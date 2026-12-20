@@ -1,5 +1,10 @@
 # 更新记录
 
+## v11.10
+- 代码结构重组：源码按功能拆分到 `src/`（6 个样式文件、1 个页面片段、29 个脚本文件），由 `scripts/build.js` 拼回单文件 `index.html`。构建产物与 v11.9 的 `index.html` 逐字节相同，玩法与存档不受任何影响。
+- 新增 `npm run build`、`npm run watch`；`npm run check` 与 `npm test` 会先检查 `index.html` 是否已按最新源码构建。
+- 新增 `.gitattributes`，统一使用 LF 换行。
+
 ## v11.9
 - 修复：在 jsDelivr 被墙或网络缓慢时，「登基」按钮长时间无反应。three.js 改为后台异步加载，并自动切换国内镜像；Google Fonts 改为非阻塞加载。
 
